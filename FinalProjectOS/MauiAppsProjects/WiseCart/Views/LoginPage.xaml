@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WiseCart.ViewModels"
+    x:Class="WiseCart.Views.LoginPage"
+    x:DataType="vm:LoginViewModel"
+    FlowDirection="RightToLeft"
+    Title="התחברות">
+
+    <VerticalStackLayout Padding="30"
+                         Spacing="20"
+                         VerticalOptions="Center">
+
+        <Label Text="{Binding Title}"
+               FontSize="40"
+               FontAttributes="Bold"
+               HorizontalOptions="Center"
+               TextColor="Green"/>
+
+        <Label Text="{Binding WelcomeMessage}"
+               FontSize="22"
+               HorizontalOptions="Center"/>
+
+        <Entry Placeholder="כתובת דואר אלקטרוני"
+               Text="{Binding Email, Mode=TwoWay}"
+               Keyboard="Email"/>
+
+        <Entry Placeholder="סיסמה"
+               Text="{Binding Password, Mode=TwoWay}"
+               IsPassword="True"/>
+
+        <Button Text="התחברות"
+                BackgroundColor="Green"
+                TextColor="White"/>
+
+        <Button Text="יצירת חשבון חדש"
+                BackgroundColor="Transparent"
+                TextColor="Green"/>
+
+    </VerticalStackLayout>
+
+</ContentPage>

@@ -3,12 +3,67 @@
     x:Class="WiseCart.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:WiseCart"
+    xmlns:views="clr-namespace:WiseCart.Views"
+    FlowDirection="RightToLeft"
+    FlyoutBehavior="Flyout"
     Title="WiseCart">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <Shell.FlyoutHeader>
+        <VerticalStackLayout Padding="25"
+                             BackgroundColor="Green">
+
+            <Label Text="WiseCart"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="White"/>
+
+            <Label Text="רשימת הקניות המשפחתית"
+                   FontSize="16"
+                   TextColor="White"/>
+
+        </VerticalStackLayout>
+    </Shell.FlyoutHeader>
+
+    <FlyoutItem Title="התחברות">
+        <ShellContent
+            Title="התחברות"
+            ContentTemplate="{DataTemplate views:LoginPage}"
+            Route="LoginPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="הרשמה">
+        <ShellContent
+            Title="הרשמה"
+            ContentTemplate="{DataTemplate views:RegisterPage}"
+            Route="RegisterPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="רשימת קניות">
+        <ShellContent
+            Title="רשימת קניות"
+            ContentTemplate="{DataTemplate views:ShoppingListPage}"
+            Route="ShoppingListPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="הוספת מצרך">
+        <ShellContent
+            Title="הוספת מצרך"
+            ContentTemplate="{DataTemplate views:AddProductPage}"
+            Route="AddProductPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="ניהול המשפחה">
+        <ShellContent
+            Title="ניהול המשפחה"
+            ContentTemplate="{DataTemplate views:FamilyPage}"
+            Route="FamilyPage"/>
+    </FlyoutItem>
+
+    <FlyoutItem Title="היסטוריית קניות">
+        <ShellContent
+            Title="היסטוריית קניות"
+            ContentTemplate="{DataTemplate views:HistoryPage}"
+            Route="HistoryPage"/>
+    </FlyoutItem>
 
 </Shell>

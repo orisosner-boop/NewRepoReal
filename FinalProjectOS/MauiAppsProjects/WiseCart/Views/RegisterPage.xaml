@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WiseCart.ViewModels"
+    x:Class="WiseCart.Views.RegisterPage"
+    x:DataType="vm:RegisterViewModel"
+    FlowDirection="RightToLeft"
+    Title="הרשמה">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30"
+                             Spacing="15"
+                             VerticalOptions="Center">
+
+            <Label Text="{Binding Title}"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"
+                   TextColor="Green"/>
+
+            <Label Text="{Binding WelcomeMessage}"
+                   FontSize="22"
+                   HorizontalOptions="Center"/>
+
+            <Entry Placeholder="שם מלא"
+                   Text="{Binding FullName, Mode=TwoWay}"/>
+
+            <Entry Placeholder="כתובת דואר אלקטרוני"
+                   Text="{Binding Email, Mode=TwoWay}"
+                   Keyboard="Email"/>
+
+            <Entry Placeholder="סיסמה"
+                   Text="{Binding Password, Mode=TwoWay}"
+                   IsPassword="True"/>
+
+            <Entry Placeholder="אימות סיסמה"
+                   Text="{Binding ConfirmPassword, Mode=TwoWay}"
+                   IsPassword="True"/>
+
+            <Button Text="הרשמה"
+                    BackgroundColor="Green"
+                    TextColor="White"/>
+
+            <Button Text="כבר יש לך חשבון? התחברות"
+                    BackgroundColor="Transparent"
+                    TextColor="Green"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
