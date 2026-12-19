@@ -31,10 +31,12 @@
                IsPassword="True"/>
 
         <Button Text="התחברות"
+                Command="{Binding LoginCommand}"
                 BackgroundColor="Green"
                 TextColor="White"/>
 
         <Button Text="יצירת חשבון חדש"
+                Command="{Binding RegisterCommand}"
                 BackgroundColor="Transparent"
                 TextColor="Green"/>
 

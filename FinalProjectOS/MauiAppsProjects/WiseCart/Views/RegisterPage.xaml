@@ -39,6 +39,7 @@
                    IsPassword="True"/>
 
             <Button Text="הרשמה"
+                    Command="{Binding RegisterCommand}"
                     BackgroundColor="Green"
                     TextColor="White"/>
 

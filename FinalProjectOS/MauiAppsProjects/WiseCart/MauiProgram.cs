@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using WiseCart.Services;
+using WiseCart.ViewModels;
+using WiseCart.Views;
 
 namespace WiseCart
 {
@@ -15,8 +18,16 @@ namespace WiseCart
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            builder.Services.AddSingleton<IDatabaseService, SQLiteDatabaseService>();
+
+            builder.Services.AddTransient<RegisterViewModel>();
+            builder.Services.AddTransient<RegisterPage>();
+
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginPage>();
+
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
             return builder.Build();
